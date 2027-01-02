@@ -19,7 +19,7 @@ repository:
   allow_update_branch: true
   allow_auto_merge: true
   delete_branch_on_merge: true
-  enable_automated_security_fixes: true
+  enable_automated_security_fixes: false
   enable_vulnerability_alerts: true
 
 rulesets:
@@ -34,6 +34,7 @@ rulesets:
     rules:
       - type: deletion
       - type: non_fast_forward
+      - type: required_linear_history
 
   - name: check verification
     target: branch
@@ -46,7 +47,7 @@ rulesets:
     rules:
       - type: required_status_checks
         parameters:
-          strict_required_status_checks_policy: true
+          strict_required_status_checks_policy: false
           required_status_checks:
             - context: general
               integration_id: 15368
